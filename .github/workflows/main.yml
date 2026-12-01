@@ -28,7 +28,9 @@ jobs:
     uses: $/.github/workflows/reusable-workflow.yml
     with:
       name: Mohamed
-    secrets: inherit
+    secrets:
+      personl_access_token: ${{ github.token }}
+      
 
   use_output:
     runs-on: ubuntu-latest
