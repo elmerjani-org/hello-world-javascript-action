@@ -28,6 +28,7 @@ jobs:
     uses: $/.github/workflows/reusable-workflow.yml
     with:
       name: Mohamed
+    secrets: inherit
 
   use_output:
     runs-on: ubuntu-latest
