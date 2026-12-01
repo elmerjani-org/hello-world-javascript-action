@@ -1,0 +1,26 @@
+name: Reuasable workflow
+on: 
+  workflow_call:
+    outputs:
+      firstWord:
+        description: "The first output string"
+        value: ${{ jobs.example-job.outputs.output1 }}
+      secondWord:
+        description: "The second output string"
+        value: ${{ jobs.example-job.outputs.output2 }}
+        
+
+jobs:
+  example-job:
+    runs-on: ubuntu-latest
+    outputs:
+      output1: ${{ steps.step1.outputs.firstWord }}
+      output2: ${{ steps.step2.outputs.secondXord }}
+    steps:
+      - id: step1
+        run: echo "firstWord=hello" >> $GITHUB_OUTPUT
+      - id: step2
+        run: echo "secondWord=world" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v7
+      - run: echo "Hello from called workflow"
+        
