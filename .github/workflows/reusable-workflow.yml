@@ -13,7 +13,9 @@ on:
       secondWord:
         description: "The second output string"
         value: ${{ jobs.example-job.outputs.output2 }}
-        
+    secrets:
+      personl_access_token:
+        required: true
 
 jobs:
   example-job:
