@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       output1: ${{ steps.step1.outputs.firstWord }}
-      output2: ${{ steps.step2.outputs.secondXord }}
+      output2: ${{ steps.step2.outputs.secondWord }}
     steps:
       - id: step1
         run: echo "firstWord=hello" >> $GITHUB_OUTPUT
