@@ -1,6 +1,11 @@
 name: Reuasable workflow
 on: 
   workflow_call:
+    inputs:
+      name:
+        type: string
+        required: true
+        default: World
     outputs:
       firstWord:
         description: "The first output string"
@@ -20,7 +25,9 @@ jobs:
       - id: step1
         run: echo "firstWord=hello" >> $GITHUB_OUTPUT
       - id: step2
-        run: echo "secondWord=world" >> $GITHUB_OUTPUT
+        env:
+          name: ${{ inputs.name }}
+        run: echo "secondWord=$name" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v7
       - run: echo "Hello from called workflow"
         
